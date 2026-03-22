@@ -1,0 +1,602 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Video Game DB 2022 API",
+    "description": "This is an API for a simple, fictional Video Game Database. The application is running in READ ONLY mode, which means any changes like creating, updating or deleting games does not get persisted.",
+    "contact": {
+      "name": "James Willett",
+      "url": "https://james-willett.com"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.videogamedb.uk:443",
+      "description": "Inferred Url"
+    }
+  ],
+  "tags": [
+    {
+      "name": "api-authentication-controller",
+      "description": "Api Authentication Controller"
+    },
+    {
+      "name": "api-video-games-controller",
+      "description": "Api Video Games Controller"
+    },
+    {
+      "name": "api-video-games-controller-v-2",
+      "description": "Api Video Games Controller V 2"
+    }
+  ],
+  "paths": {
+    "/api/authenticate": {
+      "post": {
+        "tags": [
+          "api-authentication-controller"
+        ],
+        "summary": "Request authentication token",
+        "operationId": "createAuthenticationTokenUsingPOST",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthenticationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid user name or password"
+          }
+        }
+      }
+    },
+    "/api/videogame": {
+      "get": {
+        "tags": [
+          "api-video-games-controller"
+        ],
+        "summary": "List all video games",
+        "operationId": "listVideoGamesUsingGET_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VideoGame"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "api-video-games-controller"
+        ],
+        "summary": "Create a video game",
+        "operationId": "createUsingPOST_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoGameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGame"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request content or duplicate of an existing video game"
+          }
+        },
+        "security": [
+          {
+            "JWT": [
+              "global"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/videogame/{id}": {
+      "get": {
+        "tags": [
+          "api-video-games-controller"
+        ],
+        "summary": "Get a video game",
+        "operationId": "getVideoGameUsingGET_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "VideoGame ID",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGame"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Video game not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "api-video-games-controller"
+        ],
+        "summary": "Update a video game",
+        "operationId": "updateUsingPUT_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "VideoGame ID",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoGameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGame"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request content"
+          },
+          "404": {
+            "description": "Video game not found"
+          }
+        },
+        "security": [
+          {
+            "JWT": [
+              "global"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "api-video-games-controller"
+        ],
+        "summary": "Delete a video game",
+        "operationId": "deleteUsingDELETE_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "VideoGame ID",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Video game not found"
+          }
+        },
+        "security": [
+          {
+            "JWT": [
+              "global"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/videogame": {
+      "get": {
+        "tags": [
+          "api-video-games-controller-v-2"
+        ],
+        "summary": "List all video games",
+        "operationId": "listVideoGamesUsingGET",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VideoGame"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VideoGame"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "api-video-games-controller-v-2"
+        ],
+        "summary": "Create a video game",
+        "operationId": "createUsingPOST",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoGameRequest"
+              }
+            },
+            "application/xml": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoGameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGame"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGame"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request content or duplicate of an existing video game"
+          }
+        },
+        "security": [
+          {
+            "JWT": [
+              "global"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/videogame/{id}": {
+      "get": {
+        "tags": [
+          "api-video-games-controller-v-2"
+        ],
+        "summary": "Get a video game",
+        "operationId": "getVideoGameUsingGET",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "VideoGame ID",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGame"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGame"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Video game not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "api-video-games-controller-v-2"
+        ],
+        "summary": "Update a video game",
+        "operationId": "updateUsingPUT",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "VideoGame ID",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoGameRequest"
+              }
+            },
+            "application/xml": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoGameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGame"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoGame"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request content"
+          },
+          "404": {
+            "description": "Video game not found"
+          }
+        },
+        "security": [
+          {
+            "JWT": [
+              "global"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "api-video-games-controller-v-2"
+        ],
+        "summary": "Delete a video game",
+        "operationId": "deleteUsingDELETE",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "VideoGame ID",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Video game not found"
+          }
+        },
+        "security": [
+          {
+            "JWT": [
+              "global"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AuthenticationRequest": {
+        "title": "AuthenticationRequest",
+        "required": [
+          "password",
+          "username"
+        ],
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": "string",
+            "example": "admin"
+          },
+          "username": {
+            "type": "string",
+            "example": "admin"
+          }
+        }
+      },
+      "AuthenticationResponse": {
+        "title": "AuthenticationResponse",
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "VideoGame": {
+        "title": "VideoGame",
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "xml": {
+              "name": "category",
+              "attribute": true,
+              "wrapped": false
+            }
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "maxLength": 2147483647,
+            "minLength": 2,
+            "type": "string"
+          },
+          "rating": {
+            "type": "string"
+          },
+          "releaseDate": {
+            "type": "string"
+          },
+          "reviewScore": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "xml": {
+          "name": "VideoGame",
+          "attribute": false,
+          "wrapped": false
+        }
+      },
+      "VideoGameRequest": {
+        "title": "VideoGameRequest",
+        "required": [
+          "category",
+          "name",
+          "rating",
+          "releaseDate",
+          "reviewScore"
+        ],
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "example": "Platform"
+          },
+          "name": {
+            "maxLength": 2147483647,
+            "minLength": 2,
+            "type": "string",
+            "example": "Mario"
+          },
+          "rating": {
+            "type": "string",
+            "example": "Mature"
+          },
+          "releaseDate": {
+            "type": "string",
+            "example": "2012-05-04"
+          },
+          "reviewScore": {
+            "type": "integer",
+            "format": "int32",
+            "example": 85
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "JWT": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
