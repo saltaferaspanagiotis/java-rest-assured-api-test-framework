@@ -1,0 +1,4 @@
+baseUrl: https://www.videogamedb.uk:443
+authenticatedUser:
+  username: admin
+  password: ENC(vLR2ViZoWLyRMDshqgehqSp+CBUoJv8qo7KNFcfze5UseumMa4k20eglc6ozkEoL)
