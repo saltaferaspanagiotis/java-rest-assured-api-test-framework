@@ -1,6 +1,5 @@
 package demo.bdd.stepdefinitions;
 
-import demo.bdd.actions.VideoGameAPIActions;
 import demo.bdd.schemas.responses.AuthenticationResponse;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
